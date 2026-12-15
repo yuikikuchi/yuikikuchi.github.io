@@ -171,6 +171,12 @@ a.name:hover { color: var(--orange); }
   --gap: calc(var(--lead) + 6px);     /* 枠と枠の間。--lead より広くして、前の枠が左に残って見えないようにする */
   --peek: clamp(14px, 2.4vw, 36px);   /* 右の端にのぞく、次の枠の幅 */
   --tail: calc(var(--gap) + var(--peek));
+  /* 枠の中の字と余白の物差し。枠は画面に合わせて大きくなるので、字と余白も一緒に大きくする
+     （大きい画面で枠の下が空きすぎず、小さい画面で中身がはみ出さないように）。
+     ここは画面の大きさからの見積もり。枠そのものの大きさで測り直す決まりが、下の @supports にある */
+  --u: min(1vw, 1.6vh);
+  --body-fs: clamp(15px, calc(var(--u) * 1.4), 24px);   /* 文と箇条書き */
+  --body-mt: clamp(16px, calc(var(--u) * 2), 38px);      /* 題名と中身の間 */
   display: grid;
   grid-template-columns: minmax(190px, 22vw) minmax(0, 1fr);
   grid-template-rows: auto auto minmax(0, 1fr) auto;
@@ -260,6 +266,11 @@ a.name:hover { color: var(--orange); }
   --sheet: #1d4fa3;
   --tilt: -1.5deg;
 }
+/* 枠の大きさを物差しにする（cqw・cqh は、この .slide の幅・高さの 1%）。枠は .slide いっぱいに広がる */
+@supports (container-type: size) {
+  .slide { container-type: size; }
+  .stage--work { --u: min(2cqh, 1.75cqw); }
+}
 .slide:nth-child(5n + 2) { --sheet: #f07830; --tilt: 1.3deg; }
 .slide:nth-child(5n + 3) { --sheet: #55aede; --tilt: -1.2deg; }
 .slide:nth-child(5n + 4) { --sheet: #e83840; --tilt: 1.5deg; }
@@ -309,34 +320,36 @@ a.name:hover { color: var(--orange); }
 /* 業界・役割など：題名のすぐ下に、線ではさんで並べる。小さい見出しの下に、太い字で中身 */
 .frame-facts {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr) minmax(0, 1fr);   /* まん中（役割）は、長い名前が1行で入るよう広め */
   gap: clamp(12px, 1.4vw, 20px) clamp(16px, 2.4vw, 40px);
-  margin: 0 0 clamp(14px, 1.6vw, 24px);
-  padding: clamp(14px, 1.5vw, 22px) 0;
+  margin: 0 0 clamp(14px, calc(var(--u) * 1.9), 38px);
+  padding: clamp(14px, calc(var(--u) * 1.6), 32px) 0;
   border-top: 1px solid rgba(13, 27, 76, 0.1);
   border-bottom: 1px solid rgba(13, 27, 76, 0.1);
 }
 .frame-facts dt,
 .frame-h {
   margin: 0;
-  font-size: 12px;
+  font-size: clamp(12px, calc(var(--u) * 0.9), 14px);
   font-weight: 500;
   letter-spacing: 0.08em;
   color: rgba(13, 27, 76, 0.55);
 }
 .frame-facts dd {
   margin: 4px 0 0;
-  font-size: clamp(17px, 1.7vw, 26px);
+  font-size: clamp(17px, calc(var(--u) * 1.8), 32px);
   font-weight: 600;
   line-height: 1.35;
+  word-break: auto-phrase;            /* 折り返すときは、言葉の切れ目で */
 }
+.frame-facts dd.is-blank { font-weight: 500; color: rgba(13, 27, 76, 0.3); }   /* まだ書いていない所（「—」） */
 /* 中身。長くなったら、ページではなく枠の中で縦にスクロールする */
 .frame-body {
   flex: 1;
   min-height: 0;
   margin-top: clamp(14px, 1.6vw, 24px);
   overflow-y: auto;
-  font-size: clamp(15px, 1.15vw, 17px);
+  font-size: var(--body-fs, 15px);
   line-height: 1.9;
 }
 /* Work の枠：中身が入りきらないときは、続きがある側（上・下）の端を薄く消して、送れると分かるようにする。
@@ -344,7 +357,7 @@ a.name:hover { color: var(--orange); }
 .slide .frame-body {
   --cut-top: 0px;
   --cut-bottom: 0px;
-  margin-top: clamp(16px, 2vw, 30px);
+  margin-top: var(--body-mt, 20px);
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--cut-top), #000 calc(100% - var(--cut-bottom)), transparent);
   mask-image: linear-gradient(to bottom, transparent, #000 var(--cut-top), #000 calc(100% - var(--cut-bottom)), transparent);
   overscroll-behavior-y: contain;
@@ -355,9 +368,10 @@ a.name:hover { color: var(--orange); }
 .slide .frame-body.is-cut-top { --cut-top: 28px; }
 .slide .frame-body.is-cut-bottom { --cut-bottom: 48px; }
 .frame-body p { margin: 0; }
-.frame-h { margin: clamp(16px, 1.8vw, 26px) 0 8px; }
+.frame-facts + p { text-wrap: balance; }   /* 題名の下の文：最後の行に数文字だけ残らないよう、行の長さをそろえる */
+.frame-h { margin: clamp(16px, calc(var(--u) * 2.2), 46px) 0 clamp(8px, calc(var(--u) * 0.8), 16px); }
 /* 箇条書き：点のかわりに、オレンジの短い線 */
-.frame-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.frame-list { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(4px, calc(var(--u) * 0.5), 12px); }
 .frame-list li { position: relative; padding-left: 1.3em; }
 .frame-list li::before {
   content: "";
@@ -388,11 +402,26 @@ a.name:hover { color: var(--orange); }
     --tail: var(--pad);
   }
   .slider { -webkit-mask-image: none; mask-image: none; }
-  /* 題名は少し小さく。業界・役割などは、中身の幅なりに左から並べ、入らなければ折り返す */
+  /* 枠が低いので、スマホの画面でも中身が枠に収まるように詰める。
+     題名は少し小さく。業界・役割などは、中身の幅なりに左から並べ、入らなければ折り返す */
+  .stage--work { --body-fs: clamp(14.5px, 3.75vw, 19px); --body-mt: 12px; }
   .slide .frame-title { font-size: clamp(19px, 5.4vw, 30px); }
   .slide .frame-body { line-height: 1.8; }
-  .frame-facts { display: flex; flex-wrap: wrap; gap: 8px clamp(18px, 6vw, 40px); padding: 10px 0; }
+  .frame-facts { display: flex; flex-wrap: wrap; gap: 6px clamp(18px, 6vw, 40px); margin-bottom: clamp(10px, 1.8vh, 22px); padding: clamp(8px, 1.4vh, 18px) 0; }
+  .frame-facts dt { font-size: 12px; }
   .frame-facts dd { margin-top: 1px; font-size: clamp(16px, 2.6vw, 22px); }
+  /* Work の枠の番号は、題名の上ではなく右上の角に置く（1行ぶん、中身に使える） */
+  .stage--work:not(.stage--contact) .frame-no {
+    position: absolute;
+    top: clamp(20px, 2.8vw, 44px);
+    right: clamp(20px, 2.8vw, 44px);
+    line-height: 1.9;
+  }
+  .stage--work:not(.stage--contact) .frame-title { margin-top: 0; padding-right: 1.5em; }
+  .stage--work:not(.stage--contact) .frame-body { line-height: 1.75; }
+  /* 「担当したこと」の小さい見出しは、目には出さない（読み上げには残す） */
+  .frame-h { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .frame-list { margin-top: clamp(8px, 1.6vh, 20px); gap: clamp(2px, 0.6vh, 8px); }
   .stage--work .title { margin-top: 12px; }
   .slider-ctrl { align-self: end; margin: 0; padding-right: var(--pad); gap: 4px; }
   .slider-count { min-width: 3.8em; font-size: 14px; }
@@ -651,6 +680,7 @@ html:not(.js) .skill-card { display: none; }
    枠は2枚。作りは Work と同じ（.stage--work・.slider・.frame をそのまま使い、送るのも slider.js）。
    広い横長の画面では2枚を並べて見せ、送る操作は出さない。それ以外では、Work と同じく1枚ずつ横に送る。
    コピーのボタンは assets/js/contact.js。 */
+.stage--contact { --body-fs: clamp(15px, 1.15vw, 17px); --body-mt: clamp(16px, 2vw, 30px); }   /* 字と余白は Work と別に決める */
 .stage--contact .frame-body { display: flex; flex-direction: column; }
 .stage--contact .frame-body > * { flex: none; }
 .stage--contact .title { white-space: nowrap; }

@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=12">
+<link rel="stylesheet" href="assets/css/style.css?v=14">
 </head>
 <body class="sub">
 
@@ -53,57 +53,107 @@
   </div>
 
   <!-- プロジェクト：1枚に1つ。横にスライドして見る。
-       中身は <article class="frame"> の中に書く（書いたら frame--empty を外す）。
+       中身は <article class="frame"> の中に書く。量は、スマホでも枠の中に収まるくらいにしてある
+       （題名の下の文は 55字くらいまで、「担当したこと」は3つ・1つ 18字くらいまで）。
+       題名の <span> は、行を変えてよい切れ目（<span> の中では折り返さない）。
+       文の中の &nbsp; は、そこで行を変えないための空白（英字の言葉と、続く「を」「から」などを離さない）。
        枚数を変えるときは <li class="slide"> を足し引きする（数字と「/ 05」は slider.js が数え直す） -->
   <ol class="slider" tabindex="0" aria-roledescription="carousel" aria-label="携わったプロジェクト">
-    <li class="slide" aria-roledescription="slide" aria-label="1 / 5">
+    <li class="slide" aria-roledescription="slide">
       <article class="frame">
         <p class="frame-no">01</p>
-        <!-- 題名。<span> の中では折り返さない（言葉の途中で行が変わらないように） -->
+        <h2 class="frame-title"><span>Java</span> <span>バージョンアップ支援</span></h2>
+        <div class="frame-body">
+          <dl class="frame-facts">
+            <div><dt>業界</dt><dd>生命保険</dd></div>
+            <div><dt>役割</dt><dd>テックリード</dd></div>
+          </dl>
+          <p>Claude Code&nbsp;を使った AI駆動開発で、Java&nbsp;バージョンアップの調査・分析を行いました。</p>
+          <h3 class="frame-h">担当したこと</h3>
+          <ul class="frame-list">
+            <li>Claude Code 用スキルの作成</li>
+            <li>AI による現行システムの非互換分析</li>
+            <li>AI駆動開発に向けた開発フローの見直し</li>
+          </ul>
+        </div>
+      </article>
+    </li>
+    <li class="slide" aria-roledescription="slide">
+      <article class="frame">
+        <p class="frame-no">02</p>
         <h2 class="frame-title"><span>ホストマイグレーション</span> <span>要件定義支援</span></h2>
         <div class="frame-body">
-          <!-- 業界・役割など。<div> を足せば項目が増える（横長の画面では3つずつ並ぶ） -->
           <dl class="frame-facts">
             <div><dt>業界</dt><dd>官公庁</dd></div>
             <div><dt>役割</dt><dd>アーキテクト</dd></div>
             <div><dt>体制</dt><dd>100名規模</dd></div>
           </dl>
-          <p>ホストで動いているシステムを移行するための、要件定義を支援しました。</p>
+          <p>ホストで稼働する大規模基幹システムを、オンプレミスとクラウドへ段階的に移行するための要件定義を支援しました。</p>
           <h3 class="frame-h">担当したこと</h3>
           <ul class="frame-list">
-            <li>現行の業務フローのヒアリング</li>
-            <li>要件定義書の作成</li>
-            <li>RFP 対応資料の作成</li>
+            <li>現行業務フローのヒアリング</li>
+            <li>要件定義書（業務・非機能）の作成</li>
+            <li>アプリケーション層の技術選定</li>
           </ul>
         </div>
       </article>
     </li>
-    <li class="slide" aria-roledescription="slide" aria-label="2 / 5">
-      <article class="frame frame--empty">
-        <p class="frame-no">02</p>
-        <h2 class="frame-title">Project 02</h2>
-        <div class="frame-body"></div>
-      </article>
-    </li>
-    <li class="slide" aria-roledescription="slide" aria-label="3 / 5">
-      <article class="frame frame--empty">
+    <li class="slide" aria-roledescription="slide">
+      <article class="frame">
         <p class="frame-no">03</p>
-        <h2 class="frame-title">Project 03</h2>
-        <div class="frame-body"></div>
+        <h2 class="frame-title"><span>基幹システム</span> <span>モダナイゼーション</span></h2>
+        <div class="frame-body">
+          <dl class="frame-facts">
+            <div><dt>業界</dt><dd>金融</dd></div>
+            <div><dt>役割</dt><dd>プロジェクトマネージャー</dd></div>
+          </dl>
+          <p>Micro Focus COBOL&nbsp;を使い、金融系基幹システムの COBOL&nbsp;から Java&nbsp;への移行をマネジメントしました。</p>
+          <h3 class="frame-h">担当したこと</h3>
+          <ul class="frame-list">
+            <li>移行計画書の作成</li>
+            <li>設計・開発の各工程のレビュー</li>
+            <li>ベンダーコントロール</li>
+          </ul>
+        </div>
       </article>
     </li>
-    <li class="slide" aria-roledescription="slide" aria-label="4 / 5">
-      <article class="frame frame--empty">
+    <li class="slide" aria-roledescription="slide">
+      <article class="frame">
         <p class="frame-no">04</p>
-        <h2 class="frame-title">Project 04</h2>
-        <div class="frame-body"></div>
+        <h2 class="frame-title"><span>レガシーシステム</span> <span>クラウドリフト</span></h2>
+        <div class="frame-body">
+          <dl class="frame-facts">
+            <div><dt>業界</dt><dd>官公庁</dd></div>
+            <div><dt>役割</dt><dd>テックリード</dd></div>
+          </dl>
+          <p>レガシーシステムをクラウドへ移すための、調査と検証を担当しました。</p>
+          <h3 class="frame-h">担当したこと</h3>
+          <ul class="frame-list">
+            <li>現行機能の分析</li>
+            <li>認証・認可機能の技術選定と PoC</li>
+            <li>入札に向けた RFP の作成</li>
+          </ul>
+        </div>
       </article>
     </li>
-    <li class="slide" aria-roledescription="slide" aria-label="5 / 5">
-      <article class="frame frame--empty">
+    <li class="slide" aria-roledescription="slide">
+      <article class="frame">
         <p class="frame-no">05</p>
-        <h2 class="frame-title">Project 05</h2>
-        <div class="frame-body"></div>
+        <h2 class="frame-title"><span>情報プラットフォーム</span> <span>新規開発</span></h2>
+        <div class="frame-body">
+          <dl class="frame-facts">
+            <div><dt>業界</dt><dd>情報通信</dd></div>
+            <div><dt>役割</dt><dd>テックリード</dd></div>
+            <div><dt>体制</dt><dd>20名</dd></div>
+          </dl>
+          <p>自動車関連会社の新規サービスを、フルスクラッチで開発しました。</p>
+          <h3 class="frame-h">担当したこと</h3>
+          <ul class="frame-list">
+            <li>コア技術の選定</li>
+            <li>コーディング規約・レビュー体制の整備</li>
+            <li>開発基盤の構築と提供</li>
+          </ul>
+        </div>
       </article>
     </li>
   </ol>
@@ -118,6 +168,6 @@
 </main>
 
 <script src="assets/js/motion.js?v=1"></script>
-<script src="assets/js/slider.js?v=2"></script>
+<script src="assets/js/slider.js?v=4"></script>
 </body>
 </html>

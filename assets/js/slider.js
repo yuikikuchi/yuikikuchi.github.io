@@ -84,10 +84,11 @@
 
   // 枠の中身が入りきらないとき：続きがある側（上・下）に印を付ける（CSS が、その端を薄く消す）
   var bodies = slider.querySelectorAll('.frame-body');
+  // 2〜3ピクセルのはみ出しは、行の下の余白のぶんで字は切れないので、印を付けない
   function edges(b) {
     var rest = b.scrollHeight - b.clientHeight - b.scrollTop;
-    b.classList.toggle('is-cut-top', b.scrollTop > 1);
-    b.classList.toggle('is-cut-bottom', rest > 1);
+    b.classList.toggle('is-cut-top', b.scrollTop > 3);
+    b.classList.toggle('is-cut-bottom', rest > 3);
   }
   function allEdges() { Array.prototype.forEach.call(bodies, edges); }
   Array.prototype.forEach.call(bodies, function (b) {
