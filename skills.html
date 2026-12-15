@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Skills｜Yui Kikuchi</title>
+<meta name="description" content="Yui Kikuchi（屋号 METASYSTEM）のスキル。Java・COBOL・Go・Python・React、Oracle・SQL Server・PostgreSQL・MySQL、AWS・Azure、AI駆動開発など。">
+<meta name="author" content="Yui Kikuchi">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://yuikikuchi.github.io/skills">
+
+<script>
+// 動きの準備：「動きを減らす」設定でなければ動かす
+(function (d) {
+  d.classList.add('js');
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  d.classList.add('anim');
+})(document.documentElement);
+</script>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=12">
+</head>
+<body class="sub">
+
+<!-- 開いたとき、画面をおおう色紙。ます 6つ × 三角 2枚が、折れて開く（飾りなので読み上げない） -->
+<div class="fold" aria-hidden="true">
+  <span class="cell"><i></i><i></i></span>
+  <span class="cell"><i></i><i></i></span>
+  <span class="cell"><i></i><i></i></span>
+  <span class="cell"><i></i><i></i></span>
+  <span class="cell"><i></i><i></i></span>
+  <span class="cell"><i></i><i></i></span>
+</div>
+
+<!-- 1画面に収め、縦にはスクロールしない。
+     スキルを足すときは、下の <li> を1つ写す。書く所は4つ：
+       data-cat   分類（Language / Framework / Database / Infrastructure / Tool / AI。カードの後ろの色紙の色が決まる）
+       data-years 経験年数（数字だけ。空のままだと「—」と出る）
+       data-title カードに出す名前（並びの名前と同じでよければ書かない）
+       <ul hidden> の <li>  そのスキルでできること
+     アイコンは assets/img/skills.svg の中の id（#java など）。 -->
+<main class="stage stage--skills">
+  <header>
+    <a class="name" href="./">Yui Kikuchi</a>
+    <h1 class="title" data-split>Skills</h1>
+  </header>
+
+  <p class="skills-hint"><span>アイコンを押すと、</span><span>できることと</span><span>経験年数が出ます。</span></p>
+
+  <ul class="skills" aria-label="スキル">
+    <li>
+      <button type="button" class="skill" data-cat="Language" data-years="">
+        <svg class="skill-ico" aria-hidden="true" focusable="false"><use href="assets/img/skills.svg?v=1#java"/></svg>
+        <span class="skill-name">Java</span>
+      </button>
+      <ul hidden>
+        <li>業務システムの新規開発と改修（製造・単体テスト）</li>
+        <li>バッチ処理、帳票の出力、API 連携の開発</li>
+        <li>コーディング規約とレビュー体制に沿った実装</li>
+      </ul>
+    </li>
+    <li>
+      <button type="button" class="skill" data-cat="Language" data-years="">
+        <svg class="skill-ico" aria-hidden="true" focusable="false"><use href="assets/img/skills.svg?v=1#cobol"/></svg>
+        <span class="skill-name">COBOL</span>
+      </button>
+      <ul hidden>
+        <li>ホスト系の既存システムの読み解きと、現行機能の分析</li>
+        <li>マイグレーション（移行）に向けた要件の整理</li>
+      </ul>
+    </li>
+    <li>
+      <button type="button" class="skill" data-cat="Language" data-years="">
+        <svg class="skill-ico" aria-hidden="true" focusable="false"><use href="assets/img/skills.svg?v=1#go"/></svg>
+        <span class="skill-name">Go</span>
+      </button>
+      <ul hidden>
+        <li>API やバッチなど、サーバー側の開発</li>
+      </ul>
+    </li>
+    <li>
+      <button type="button" class="skill" data-cat="Language" data-years="">
+        <svg class="skill-ico" aria-hidden="true" focusable="false"><use href="assets/img/skills.svg?v=1#python"/></svg>
+        <span class="skill-name">Python</span>
+      </button>
+      <ul hidden>
+        <li>データの加工や、作業を自動化するスクリプトの作成</li>
+      </ul>
+    </li>
+    <li>
+      <button type="button" class="skill" data-cat="Language" data-years="" data-title="React（TypeScript）">
+        <svg class="skill-ico" aria-hidden="true" focusable="false"><use href="assets/img/skills.svg?v=1#react"/></svg>
+        <span class="skill-name">React</span>
+      </button>
+      <ul hidden>
+        <li>業務システムの画面（フロントエンド）の開発</li>
+        <li>TypeScript で型を付けた、保守しやすい実装</li>
+      </ul>
+    </li>
+    <li>
+      <button type="button" class="skill" data-cat="Framework" data-years="" data-title="Spring / Spring Boot">
+        <svg class="skill-ico" aria-hidden="true" focusable="false"><use href="assets/img/skills.svg?v=1#spring"/></svg>
+        <span class="skill-name">Spring</span>
+      </button>
+      <ul hidden>
+        <li>Java の業務システムや API の開発</li>
+        <li>既存の Spring アプリケーションの改修</li>
+      </ul>
+    </li>
+    <li>
+      <button type="button" class="skill" data-cat="Framework" data-years="">
+        <svg class="skill-ico" aria-hidden="true" focusable="false"><use href="assets/img/skills.svg?v=1#nextjs"/></svg>
+        <span class="skill-name">Next.js</span>
+      </button>
+      <ul hidden>
+        <li>React の Web アプリ・Web サイトの開発（画面とサーバー側をまとめて）</li>
+      </ul>
+    </li>
+    <li>
+      <button type="button" class="skill" data-cat="Database" data-years="">
+        <svg class="skill-ico" aria-hidden="true" focusable="false"><use href="assets/img/skills.svg?v=1#oracle"/></svg>
+        <span class="skill-name">Oracle</span>
+      </button>
+      <ul hidden>
+        <li>業務システムのテーブル設計と、SQL の作成</li>
+        <li>移行に向けた、既存データの調査</li>
+      </ul>
+    </li>
+    <li>
+      <button type="button" class="skill" data-cat="Database" data-years="">
+        <svg class="skill-ico" aria-hidden="true" focusable="false"><use href="assets/img/skills.svg?v=1#sqlserver"/></svg>
+        <span class="skill-name">SQL Server</span>
+      </button>
+      <ul hidden>
+        <li>業務システムのテーブル設計と、SQL の作成</li>
+        <li>改修にともなう、既存データの調査</li>
+      </ul>
+    </li>
+    <li>
+      <button type="button" class="skill" data-cat="Database" data-years="">
+        <svg class="skill-ico" aria-hidden="true" focusable="false"><use href="assets/img/skills.svg?v=1#postgresql"/></svg>
+        <span class="skill-name">PostgreSQL</span>
+      </button>
+      <ul hidden>
+        <li>新しく作るシステムの DB 設計と、SQL の作成</li>
+      </ul>
+    </li>
+    <li>
+      <button type="button" class="skill" data-cat="Database" data-years="">
+        <svg class="skill-ico" aria-hidden="true" focusable="false"><use href="assets/img/skills.svg?v=1#mysql"/></svg>
+        <span class="skill-name">MySQL</span>
+      </button>
+      <ul hidden>
+        <li>Web システムの DB 設計と、SQL の作成</li>
+      </ul>
+    </li>
+    <li>
+      <button type="button" class="skill" data-cat="Infrastructure" data-years="" data-title="Windows Server">
+        <svg class="skill-ico" aria-hidden="true" focusable="false"><use href="assets/img/skills.svg?v=1#windows"/></svg>
+        <span class="skill-name">Windows</span>
+      </button>
+      <ul hidden>
+        <li>オンプレミスの業務システムの環境構築と運用</li>
+        <li>定期リリースの作業と、手順書の整備</li>
+      </ul>
+    </li>
+    <li>
+      <button type="button" class="skill" data-cat="Infrastructure" data-years="">
+        <svg class="skill-ico" aria-hidden="true" focusable="false"><use href="assets/img/skills.svg?v=1#linux"/></svg>
+        <span class="skill-name">Linux</span>
+      </button>
+      <ul hidden>
+        <li>サーバーの環境構築と、デプロイの自動化</li>
+        <li>死活監視・リソース監視の設定と、障害の一次切り分け</li>
+      </ul>
+    </li>
+    <li>
+      <button type="button" class="skill" data-cat="Infrastructure" data-years="">
+        <svg class="skill-ico" aria-hidden="true" focusable="false"><use href="assets/img/skills.svg?v=1#aws"/></svg>
+        <span class="skill-name">AWS</span>
+      </button>
+      <ul hidden>
+        <li>クラウド環境の構築と、PoC（お試しの検証）</li>
+        <li>レガシーシステムのクラウド移行に向けた技術選定</li>
+      </ul>
+    </li>
+    <li>
+      <button type="button" class="skill" data-cat="Infrastructure" data-years="">
+        <svg class="skill-ico" aria-hidden="true" focusable="false"><use href="assets/img/skills.svg?v=1#azure"/></svg>
+        <span class="skill-name">Azure</span>
+      </button>
+      <ul hidden>
+        <li>クラウド環境の構築と運用</li>
+        <li>オンプレミスからの移行の検討</li>
+      </ul>
+    </li>
+    <li>
+      <button type="button" class="skill" data-cat="Tool" data-years="" data-title="Git / Subversion">
+        <svg class="skill-ico" aria-hidden="true" focusable="false"><use href="assets/img/skills.svg?v=1#git"/></svg>
+        <span class="skill-name">Git</span>
+      </button>
+      <ul hidden>
+        <li>ブランチを分けたチーム開発と、レビューの運用</li>
+        <li>Subversion を使う現場にも対応</li>
+      </ul>
+    </li>
+    <li>
+      <button type="button" class="skill" data-cat="Tool" data-years="">
+        <svg class="skill-ico" aria-hidden="true" focusable="false"><use href="assets/img/skills.svg?v=1#backlog"/></svg>
+        <span class="skill-name">Backlog</span>
+      </button>
+      <ul hidden>
+        <li>課題の管理と、進み具合の見える化</li>
+      </ul>
+    </li>
+    <li>
+      <button type="button" class="skill" data-cat="Tool" data-years="">
+        <svg class="skill-ico" aria-hidden="true" focusable="false"><use href="assets/img/skills.svg?v=1#redmine"/></svg>
+        <span class="skill-name">Redmine</span>
+      </button>
+      <ul hidden>
+        <li>チケットでの課題・不具合の管理</li>
+      </ul>
+    </li>
+    <li>
+      <button type="button" class="skill" data-cat="Tool" data-years="">
+        <svg class="skill-ico" aria-hidden="true" focusable="false"><use href="assets/img/skills.svg?v=1#jira"/></svg>
+        <span class="skill-name">Jira</span>
+      </button>
+      <ul hidden>
+        <li>アジャイル開発でのタスクの管理</li>
+      </ul>
+    </li>
+    <li>
+      <button type="button" class="skill" data-cat="AI" data-years="" data-title="AI駆動開発">
+        <svg class="skill-ico" aria-hidden="true" focusable="false"><use href="assets/img/skills.svg?v=1#ai"/></svg>
+        <span class="skill-name">AI</span>
+      </button>
+      <ul hidden>
+        <li>AIエージェントが、現場のルールや工程の中で動ける環境づくり（ハーネスエンジニアリング）</li>
+        <li>レガシーコードの解析と、仕様書づくり</li>
+        <li>コード生成・レビュー、議事録や手順書の作成の効率化</li>
+      </ul>
+    </li>
+  </ul>
+
+  <!-- 押したスキルの説明が入るカード（中身は assets/js/skills.js が、上の <li> から写す） -->
+  <aside class="skill-card" id="skill-card" aria-label="選んだスキル" aria-live="polite">
+    <article class="frame">
+      <button type="button" class="skill-close" aria-label="閉じる">
+        <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <svg class="skill-card-ico" aria-hidden="true" focusable="false"><use href="assets/img/skills.svg?v=1#java"/></svg>
+      <p class="frame-no" data-skill="cat"></p>
+      <h2 class="frame-title" data-skill="name"></h2>
+      <div class="frame-body">
+        <h3 class="skill-h">できること</h3>
+        <ul class="skill-can" data-skill="can"></ul>
+      </div>
+      <dl class="skill-years">
+        <dt>経験年数</dt>
+        <dd><b data-skill="years">—</b><span>年</span></dd>
+      </dl>
+    </article>
+  </aside>
+
+  <nav class="nav" aria-label="ページ">
+    <ul>
+      <li><a href="work.html">Work</a></li>
+      <li><a href="skills.html" aria-current="page">Skills</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</main>
+
+<script src="assets/js/motion.js?v=1"></script>
+<script src="assets/js/skills.js?v=1"></script>
+</body>
+</html>

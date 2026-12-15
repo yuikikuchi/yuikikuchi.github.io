@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Work｜Yui Kikuchi</title>
+<meta name="description" content="Yui Kikuchi（屋号 METASYSTEM）のポートフォリオ：Work">
+<meta name="author" content="Yui Kikuchi">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://yuikikuchi.github.io/work">
+
+<script>
+// 動きの準備：「動きを減らす」設定でなければ動かす
+(function (d) {
+  d.classList.add('js');
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  d.classList.add('anim');
+})(document.documentElement);
+</script>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=12">
+</head>
+<body class="sub">
+
+<!-- 開いたとき、画面をおおう色紙。ます 6つ × 三角 2枚が、折れて開く（飾りなので読み上げない） -->
+<div class="fold" aria-hidden="true">
+  <span class="cell"><i></i><i></i></span>
+  <span class="cell"><i></i><i></i></span>
+  <span class="cell"><i></i><i></i></span>
+  <span class="cell"><i></i><i></i></span>
+  <span class="cell"><i></i><i></i></span>
+  <span class="cell"><i></i><i></i></span>
+</div>
+
+<!-- 1画面に収め、縦にはスクロールしない。左に見出し・操作・メニュー、右にプロジェクトの枠 -->
+<main class="stage stage--work">
+  <header>
+    <a class="name" href="./">Yui Kikuchi</a>
+    <h1 class="title" data-split>Work</h1>
+  </header>
+
+  <!-- 前へ・いま何枚目か・次へ -->
+  <div class="slider-ctrl">
+    <button type="button" class="slider-btn" data-dir="-1" aria-label="前のプロジェクト"><svg viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 7H2M8 1 2 7l6 6"/></svg></button>
+    <p class="slider-count" aria-live="polite"><b>01</b> / 05</p>
+    <button type="button" class="slider-btn" data-dir="1" aria-label="次のプロジェクト"><svg viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h19M14 1l6 6-6 6"/></svg></button>
+  </div>
+
+  <!-- プロジェクト：1枚に1つ。横にスライドして見る。
+       中身は <article class="frame"> の中に書く（書いたら frame--empty を外す）。
+       枚数を変えるときは <li class="slide"> を足し引きする（数字と「/ 05」は slider.js が数え直す） -->
+  <ol class="slider" tabindex="0" aria-roledescription="carousel" aria-label="携わったプロジェクト">
+    <li class="slide" aria-roledescription="slide" aria-label="1 / 5">
+      <article class="frame">
+        <p class="frame-no">01</p>
+        <!-- 題名。<span> の中では折り返さない（言葉の途中で行が変わらないように） -->
+        <h2 class="frame-title"><span>ホストマイグレーション</span> <span>要件定義支援</span></h2>
+        <div class="frame-body">
+          <!-- 業界・役割など。<div> を足せば項目が増える（横長の画面では3つずつ並ぶ） -->
+          <dl class="frame-facts">
+            <div><dt>業界</dt><dd>官公庁</dd></div>
+            <div><dt>役割</dt><dd>アーキテクト</dd></div>
+            <div><dt>体制</dt><dd>100名規模</dd></div>
+          </dl>
+          <p>ホストで動いているシステムを移行するための、要件定義を支援しました。</p>
+          <h3 class="frame-h">担当したこと</h3>
+          <ul class="frame-list">
+            <li>現行の業務フローのヒアリング</li>
+            <li>要件定義書の作成</li>
+            <li>RFP 対応資料の作成</li>
+          </ul>
+        </div>
+      </article>
+    </li>
+    <li class="slide" aria-roledescription="slide" aria-label="2 / 5">
+      <article class="frame frame--empty">
+        <p class="frame-no">02</p>
+        <h2 class="frame-title">Project 02</h2>
+        <div class="frame-body"></div>
+      </article>
+    </li>
+    <li class="slide" aria-roledescription="slide" aria-label="3 / 5">
+      <article class="frame frame--empty">
+        <p class="frame-no">03</p>
+        <h2 class="frame-title">Project 03</h2>
+        <div class="frame-body"></div>
+      </article>
+    </li>
+    <li class="slide" aria-roledescription="slide" aria-label="4 / 5">
+      <article class="frame frame--empty">
+        <p class="frame-no">04</p>
+        <h2 class="frame-title">Project 04</h2>
+        <div class="frame-body"></div>
+      </article>
+    </li>
+    <li class="slide" aria-roledescription="slide" aria-label="5 / 5">
+      <article class="frame frame--empty">
+        <p class="frame-no">05</p>
+        <h2 class="frame-title">Project 05</h2>
+        <div class="frame-body"></div>
+      </article>
+    </li>
+  </ol>
+
+  <nav class="nav" aria-label="ページ">
+    <ul>
+      <li><a href="work.html" aria-current="page">Work</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</main>
+
+<script src="assets/js/motion.js?v=1"></script>
+<script src="assets/js/slider.js?v=2"></script>
+</body>
+</html>

@@ -2,34 +2,35 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>404 ページが見つかりません｜METASYSTEM</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>404 ページが見つかりません｜Yui Kikuchi</title>
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<!-- どの深さの URL でも出るページなので、場所は / から書く -->
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=M+PLUS+1+Code:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=8">
-<style>
-  /* このページだけの組み。色と書体は style.css のものを使う */
-  .lost { min-height: 100vh; min-height: 100svh; display: grid; place-content: center; padding: 24px 16px; }
-  .lost .card { max-width: 520px; padding: 24px 26px 26px; }
-  .lost small { font-size: 12px; color: var(--mute); }
-  .lost b { display: block; margin-top: 4px; font-size: 56px; font-weight: 800; line-height: 1.2; }
-  .lost h1 { margin-top: 4px; font-size: 18px; font-weight: 800; }
-  .lost p { margin-top: 8px; font-size: 13px; color: var(--mute); }
-  .lost .btn { margin-top: 18px; }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=12">
 </head>
-<body>
-<main class="lost">
-  <div class="card">
-    <small>~/Portfolio/404</small>
-    <b>404</b>
-    <h1>ページが見つかりません</h1>
-    <p>お探しのページは、移動したか、はじめから無かった可能性があります。</p>
-    <a class="btn btn--go" href="/">トップへ戻る</a>
-  </div>
+<body class="sub">
+
+<main class="stage">
+  <header>
+    <a class="name" href="/">Yui Kikuchi</a>
+    <h1 class="title">404</h1>
+    <p class="note">ページが見つかりません。移動したか、はじめから無かった可能性があります。</p>
+  </header>
+
+  <nav class="nav" aria-label="ページ">
+    <ul>
+      <li><a href="/">Top</a></li>
+      <li><a href="/work.html">Work</a></li>
+      <li><a href="/skills.html">Skills</a></li>
+      <li><a href="/contact.html">Contact</a></li>
+    </ul>
+  </nav>
 </main>
+
 </body>
 </html>

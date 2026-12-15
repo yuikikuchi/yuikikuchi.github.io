@@ -1,3 +1,5 @@
 .DS_Store
 Thumbs.db
 node_modules/
+# 絵の元データと、ほかの案（手元だけに置く。公開しない）
+drafts/
