@@ -18,7 +18,8 @@ assets/js/skills.js           Skills のカードに、押したアイコンの�
 assets/js/contact.js          Contact の、メールアドレスをコピーするボタン
 assets/img/skills.svg         Skills のアイコンを1つにまとめたファイル（中の id で呼び出す）
 assets/img/pomeranian.webp    背景の絵（1736×2004）。-sm は小さい画面用（半分の大きさ）
-favicon.svg / apple-touch-icon.png
+assets/img/og.jpg             SNS やチャットに貼ったときに出る画像（1200×630）。背景の絵を大きく、まん中に置いたもの
+favicon.svg / favicon.ico / apple-touch-icon.png   タブのアイコン（オレンジの肉球）
 v1/                           前のサイト（フォルダのツリーで読む実績ポートフォリオ）。説明は v1/README.md
 drafts/                       絵の元データと、ほかの案。公開しない（.gitignore に入れてある）
 ```
@@ -31,6 +32,20 @@ python3 -m http.server 8000   # http://localhost:8000
 
 直したのに画面が変わらないときは、ブラウザが前のページを覚えている。Cmd+Shift+R（Windows は Ctrl+Shift+R）で読み込み直す。
 CSS・JS・アイコンのファイルは、HTML の中の `?v=数字` を上げると、公開したあとも新しいものに替わる。
+
+## タブの題名・アイコン・SNS 用の画像
+
+- タブの題名は、トップが「Yui Kikuchi」だけ（屋号は出さない）。ほかのページは「Work｜Yui Kikuchi」の形。
+- アイコンは、サイトの差し色（オレンジ #f07830）の肉球。背景は透明で、明るいタブでも暗いタブでも見える。
+  - `favicon.svg`：もとの絵。`favicon.ico`（16・32・48px）は SVG を出せないブラウザ用、
+    `apple-touch-icon.png`（180px、白地）は iPhone のホーム画面用。
+  - 形や色を変えるときは、`favicon.svg` と `drafts/build_icons.py` の数字を同じに直し、`build_icons.py` で残りの2つを作り直す。
+  - ブラウザはアイコンを長く覚えているので、変えたら各ページの `favicon.…?v=2` の数字を上げる。
+- SNS 用の画像は `assets/img/og.jpg`。白地に、背景のポメラニアンの顔と胸を大きく置いた。
+  まん中に置いてあるので、正方形に切り取って出すサービスでも顔が欠けない。作り直すときは `drafts/build_og.py`。
+- SNS 用の指定（`og:…`・`twitter:card`）は、各ページの `<head>` にある。題名と説明は、そのページの `<title>`・`description` と同じにする。
+  画像の場所は `https://` から書く（そうしないと SNS が読めない）。
+- SNS は、一度読んだ画像と題名をしばらく覚えている。変えたのに古いものが出るときは、時間をおくか、各 SNS の確認用のページで読み直させる。
 
 ## メニュー（Work・Skills・Contact）
 
