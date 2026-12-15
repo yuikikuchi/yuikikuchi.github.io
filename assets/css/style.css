@@ -155,6 +155,14 @@ a.name:hover { color: var(--orange); }
     height: var(--dog-h);
   }
   .home .stage { padding-bottom: calc(var(--dog-h) + 8px); }
+  /* Work・Skills・Contact のページでは、メニューを横に並べる（縦に並べると3行ぶん場所を取り、中身が狭くなる）。
+     トップは縦並びのまま */
+  .stage--work > .nav ul,
+  .stage--skills > .nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 clamp(16px, 5.5vw, 34px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -419,12 +427,17 @@ a.name:hover { color: var(--orange); }
   }
   .stage--work:not(.stage--contact) .frame-title { margin-top: 0; padding-right: 1.5em; }
   .stage--work:not(.stage--contact) .frame-body { line-height: 1.75; }
-  /* 「担当したこと」の小さい見出しは、目には出さない（読み上げには残す） */
-  .frame-h { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .frame-list { margin-top: clamp(8px, 1.6vh, 20px); gap: clamp(2px, 0.6vh, 8px); }
+  .frame-h { margin: clamp(10px, 2vh, 24px) 0 clamp(4px, 0.9vh, 10px); }
+  .frame-list { gap: clamp(2px, 0.6vh, 8px); }
   .stage--work .title { margin-top: 12px; }
   .slider-ctrl { align-self: end; margin: 0; padding-right: var(--pad); gap: 4px; }
   .slider-count { min-width: 3.8em; font-size: 14px; }
+}
+
+/* 背の低いスマホ：「担当したこと」の小さい見出しは、目には出さない（読み上げには残す）。1行ぶん、中身に使える */
+@media (max-aspect-ratio: 1/1) and (max-height: 620px) {
+  .frame-h { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .frame-list { margin-top: clamp(8px, 1.6vh, 20px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -650,7 +663,7 @@ html:not(.js) .skill-card { display: none; }
 /* 縦長の画面（スマホ）：上に見出し、まん中にアイコン（4列）、下にメニュー */
 @media (max-aspect-ratio: 1/1) {
   .stage--skills {
-    --ico: clamp(26px, min(9.4vw, 4.6vh), 44px);
+    --ico: clamp(26px, min(9.4vw, 5.6vh), 44px);
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-rows: auto minmax(0, 1fr) auto;
     grid-template-areas:
@@ -671,7 +684,7 @@ html:not(.js) .skill-card { display: none; }
   }
 }
 /* 縦長で、背の低い画面：5列にして段を減らす */
-@media (max-aspect-ratio: 1/1) and (max-height: 620px) {
+@media (max-aspect-ratio: 1/1) and (max-height: 520px) {
   .skills { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .skill-name { font-size: 10px; }
 }
@@ -814,7 +827,7 @@ html:not(.js) .btn[data-copy] { display: none; }   /* コピーは JS が要る 
 }
 
 /* 背の低いスマホ：はじめの一文は出さず、メールアドレスとボタンを先に見せる */
-@media (max-aspect-ratio: 1/1) and (max-height: 620px) {
+@media (max-aspect-ratio: 1/1) and (max-height: 580px) {
   .stage--contact .frame-lead { display: none; }
   .frame-body .mail { margin-top: 0; }
 }
