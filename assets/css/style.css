@@ -165,6 +165,14 @@ a.name:hover { color: var(--orange); }
   }
 }
 
+/* 幅の狭いスマホ：横並びの4つ（Work・Skills・Migration・Contact）が1行に収まるよう、字と間を少し詰める */
+@media (max-aspect-ratio: 1/1) and (max-width: 440px) {
+  .stage--work > .nav ul,
+  .stage--skills > .nav ul { gap: 0 clamp(10px, 3.2vw, 34px); }
+  .stage--work > .nav a,
+  .stage--skills > .nav a { font-size: clamp(15px, 4.2vw, 18px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .nav a, .nav a::after { transition: none; }
 }
@@ -876,6 +884,7 @@ html:not(.js) .btn[data-copy] { display: none; }   /* コピーは JS が要る 
 .anim .home .nav li:nth-child(1) { animation-delay: 950ms; }
 .anim .home .nav li:nth-child(2) { animation-delay: 1040ms; }
 .anim .home .nav li:nth-child(3) { animation-delay: 1130ms; }
+.anim .home .nav li:nth-child(4) { animation-delay: 1220ms; }
 
 /* ---- 各ページ：画面をおおう色紙が、対角線で二つに折れて開く ----
    画面を 6つのますに分ける（横長は 3×2、縦長は 2×3）。ますごとに三角 2枚で、
@@ -1011,6 +1020,7 @@ html:not(.js) .btn[data-copy] { display: none; }   /* コピーは JS が要る 
 .anim .sub .nav li:nth-child(1) { animation-delay: 760ms; }
 .anim .sub .nav li:nth-child(2) { animation-delay: 850ms; }
 .anim .sub .nav li:nth-child(3) { animation-delay: 940ms; }
+.anim .sub .nav li:nth-child(4) { animation-delay: 1030ms; }
 
 @media (prefers-reduced-motion: reduce) {
   .fold { display: none; }
